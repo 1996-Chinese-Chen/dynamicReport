@@ -1,0 +1,105 @@
+# ==============================================
+# Dynamic Report System — Docker Compose
+# 一键启动: docker compose up -d --build
+# 前端: http://localhost:5000
+# 系统库: localhost:5432 (report/report123)
+# ==============================================
+
+services:
+  # ========== 系统数据库 PostgreSQL ==========
+  postgres:
+    image: postgres:16
+    container_name: drs-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: report_system
+      POSTGRES_USER: report
+      POSTGRES_PASSWORD: report123
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U report -d report_system"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ========== API + 前端静态站点 ==========
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dynamic-report-api:1.0.0
+    container_name: drs-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+      TZ: Asia/Shanghai
+      # 系统库连接（容器内用服务名 postgres）
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=report_system;Username=report;Password=report123"
+      # 演示业务库主机占位符解析，供种子数据源使用
+      REPORT_PG_HOST: postgres
+      REPORT_PG_PORT: "5432"
+      Jwt__Secret: "DynamicReport-Secret-Key-32chars-minimum!!"
+    ports:
+      - "5000:5000"
+    volumes:
+      - exports:/app/wwwroot/exports
+      - apilogs:/app/logs
+
+  # ========== 可选: 测试用 MySQL ==========
+  mysql-test:
+    image: mysql:8
+    container_name: drs-mysql-test
+    restart: unless-stopped
+    profiles: ["mysql", "multidb"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: sample_business
+      MYSQL_USER: report
+      MYSQL_PASSWORD: report123
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+  # ========== 可选: 测试用 SQL Server ==========
+  mssql-test:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: drs-mssql
+    restart: unless-stopped
+    profiles: ["multidb"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Report123!Strong"
+      TZ: Asia/Shanghai
+    ports:
+      - "1433:1433"
+
+  # ========== 可选: 测试用 Oracle Free ==========
+  oracle-test:
+    image: gvenzl/oracle-free:23-slim
+    container_name: drs-oracle
+    restart: unless-stopped
+    profiles: ["multidb"]
+    environment:
+      ORACLE_PASSWORD: Report123
+      APP_USER: report
+      APP_USER_PASSWORD: report123
+      TZ: Asia/Shanghai
+    ports:
+      - "1521:1521"
+
+volumes:
+  pgdata:
+  exports:
+  apilogs:

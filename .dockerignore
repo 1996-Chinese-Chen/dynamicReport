@@ -1,0 +1,14 @@
+# 构建上下文排除（避免把 node_modules / bin / obj 打进镜像）
+.git
+.gitignore
+**/bin
+**/obj
+**/node_modules
+**/dist
+web/npm-cache
+wwwroot/exports
+logs
+*.user
+*.suo
+.vs
+.vscode

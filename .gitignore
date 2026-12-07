@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# 前端
+web/node_modules/
+web/dist/
+sdk/typescript/node_modules/
+sdk/typescript/dist/
+web/npm-cache/
+
+# 运行时产物
+logs/
+exports/
+.screenshots/
+wwwroot/exports/
+wwwroot/index.html
+wwwroot/assets/
+data/*.db
+
+# 系统
+.DS_Store
+Thumbs.db
+
+sdk/typescript/npm-cache/

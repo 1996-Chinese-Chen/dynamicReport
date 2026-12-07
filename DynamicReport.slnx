@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DynamicReport.Api/DynamicReport.Api.csproj" />
+    <Project Path="src/DynamicReport.Application/DynamicReport.Application.csproj" />
+    <Project Path="src/DynamicReport.Domain/DynamicReport.Domain.csproj" />
+    <Project Path="src/DynamicReport.Infrastructure/DynamicReport.Infrastructure.csproj" />
+  </Folder>
+</Solution>

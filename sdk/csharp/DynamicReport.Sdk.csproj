@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageId>DynamicReport.Sdk</PackageId>
+    <Version>1.0.0</Version>
+    <Description>动态通用报表系统 SDK：密钥鉴权、模板列表、预览、生成报表与下载</Description>
+  </PropertyGroup>
+</Project>
