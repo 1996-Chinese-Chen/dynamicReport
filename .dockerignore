@@ -5,6 +5,9 @@
 **/obj
 **/node_modules
 **/dist
+# 例外：前端产物由本地构建后上传，需要包含进构建上下文
+!web/dist
+!web/dist/**
 web/npm-cache
 wwwroot/exports
 logs
