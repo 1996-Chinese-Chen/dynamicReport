@@ -51,7 +51,7 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - exports:/app/wwwroot/exports
+      - exports:/app/exports
       - apilogs:/app/logs
 
   # ========== 可选: 测试用 MySQL ==========
