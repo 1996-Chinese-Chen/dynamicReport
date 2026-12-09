@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿using SqlSugar;
+﻿﻿﻿﻿﻿﻿﻿﻿﻿using SqlSugar;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using DynamicReport.Domain.Enums;
