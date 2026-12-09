@@ -100,7 +100,8 @@ npm run dev
 
 内置 MCP Server 使用官方 `ModelContextProtocol.AspNetCore` SDK，Streamable HTTP（Stateless）。
 
-端点：`http://localhost:5000/mcp`，鉴权：`Authorization: Bearer <登录返回的 JWT>`。
+端点：`http://localhost:5000/mcp`，鉴权：**租户 API Key**（`X-Api-Key: dr_xxx`，或 `Authorization: Bearer dr_xxx`）。
+不再接受登录 JWT；Key 在前端「API 密钥」页面创建，可限制模板范围与 QPS/日配额。
 
 工具列表：
 
@@ -123,13 +124,14 @@ npm run dev
     "dynamic-report": {
       "type": "http",
       "url": "http://localhost:5000/mcp",
-      "headers": { "Authorization": "Bearer <你的登录 Token>" }
+      "headers": { "X-Api-Key": "dr_xxxxxxxx" }
     }
   }
 }
 ```
 
-> Token 通过 `POST /api/auth/login` 获取；工具调用会以该 Token 的租户身份执行，自动做租户隔离。
+> API Key 通过前端「API 密钥」页面创建（`POST /api/api-keys`），创建时只返回一次。
+> 工具调用以该 Key 的租户身份与模板范围执行，自动做租户隔离；超限返回 429。
 
 ---
 

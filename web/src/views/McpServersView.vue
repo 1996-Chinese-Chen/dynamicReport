@@ -41,7 +41,7 @@ const claudeConfig = computed(() => JSON.stringify({
     'dynamic-report': {
       type: 'http',
       url: builtinEndpoint.value,
-      headers: { Authorization: 'Bearer <你的登录 Token>' }
+      headers: { 'X-Api-Key': 'dr_xxxxxxxx' }
     }
   }
 }, null, 2))
@@ -50,7 +50,7 @@ const cursorConfig = computed(() => JSON.stringify({
   mcpServers: {
     'dynamic-report': {
       url: builtinEndpoint.value,
-      headers: { Authorization: 'Bearer <你的登录 Token>' }
+      headers: { 'X-Api-Key': 'dr_xxxxxxxx' }
     }
   }
 }, null, 2))
@@ -199,8 +199,8 @@ function transportLabel(t: string) {
         客户端接入配置
       </div>
       <n-alert type="info" :bordered="false" style="margin-bottom: 12px">
-        把下面配置粘贴到客户端的 MCP 配置文件中，并将 <code>&lt;你的登录 Token&gt;</code> 替换为登录接口返回的 JWT。
-        工具调用会以该 Token 的租户身份执行，自动隔离数据。
+        把下面配置粘贴到客户端的 MCP 配置文件中，并将 <code>dr_xxxxxxxx</code> 替换为「API 密钥」页面创建的租户密钥。
+        工具调用会以该密钥所属租户与模板范围执行，自动隔离数据；只支持 API Key，不再接受登录 JWT。
       </n-alert>
 
       <n-grid :cols="24" :x-gap="16" :y-gap="16" responsive="screen" item-responsive>
